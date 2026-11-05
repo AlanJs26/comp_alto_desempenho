@@ -1,0 +1,32 @@
+CPAR := "../cpar/ccpar-2022-2"
+LIB  := "../cpar/bib-pthreads.o"
+GCC  := "gcc -std=gnu89 -O4 -I."
+
+all: compile-all report zip
+
+upload:
+  rclone mkdir "drive-usp:Comp Alto Desempenho/aula5"
+  rclone copy relatorio "drive-usp:Comp Alto Desempenho/aula5/relatorio"
+  rclone copy Alan.zip "drive-usp:Comp Alto Desempenho/aula5"
+
+zip:
+	cd respostas && zip -r Alan.zip *
+	mv respostas/Alan.zip .
+
+report:
+	cd relatorio && typst compile relatorio.typ
+	cp relatorio/relatorio.pdf respostas/relatorio.pdf
+
+compile-ex1:
+	cd respostas && {{CPAR}} exercicio1.cpar && {{GCC}} -o exercicio1 exercicio1.c {{LIB}} -lpthread -lm
+
+compile-ex2:
+	cd respostas && gcc -O4 -fopenmp -I. -o exercicio2 exercicio2.c -lm
+
+compile-all: compile-ex1 compile-ex2
+
+run-ex1:
+	./respostas/exercicio1
+
+run-ex2:
+	./respostas/exercicio2 15 && ./respostas/exercicio2 27

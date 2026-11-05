@@ -1,0 +1,83 @@
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include "mede_time.h"
+
+shared int SIZE;
+shared int x;
+shared int a[2000][2000];
+shared int contador[4];
+
+task spec init_matrix();
+task body init_matrix()
+{
+  int i, j;
+  forall i = 0 to (SIZE - 1) {
+    for (j = 0; j < SIZE; j++) {
+      a[i][j] = i * j;
+    }
+  }
+}
+
+task spec busca();
+task body busca()
+{
+  int i, j, id;
+  id = get_mi_id();
+  contador[id] = 0;
+
+  forall i = 0 to (SIZE - 1) {
+    for (j = 0; j < SIZE; j++) {
+      if (a[i][j] == x) {
+        contador[id]++;
+      }
+    }
+  }
+}
+
+main(argc, argv)
+int argc;
+char **argv;
+{
+  int total_ocorrencias = 0;
+  int k;
+
+  if (argc > 1) {
+    SIZE = atoi(argv[1]);
+  } else {
+    SIZE = 2000;
+  }
+
+  if (argc > 2) {
+    x = atoi(argv[2]);
+  } else {
+    printf("Tamanho da matriz (%d): ", SIZE);
+    printf("Digite um numero para buscar: ");
+    if (scanf("%d", &x) != 1) {
+      x = 100;
+    }
+  }
+
+  printf("Buscando valor %d na matriz %dx%d (4 processadores)\n", x, SIZE, SIZE);
+  fflush(stdout);
+
+  create 4, init_matrix();
+  wait_all();
+
+  TIMER_CLEAR;
+  TIMER_START;
+
+  create 4, busca();
+  wait_all();
+
+  for (k = 0; k < 4; k++) {
+    total_ocorrencias += contador[k];
+  }
+
+  TIMER_STOP;
+
+  printf("TEMPO [%d]: %12.7f s\n", SIZE, TIMER_ELAPSED);
+  printf("NUMERO DE OCORRENCIAS=%d\n", total_ocorrencias);
+  fflush(stdout);
+  return 0;
+}

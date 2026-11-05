@@ -1,0 +1,20 @@
+$ echo 5 | mpirun -np 4 ./exercicio2
+Numero: MATRIZ A   achou indice=2
+MATRIZ B   achou indice=334
+MATRIZ C  não achou
+MATRIZ D  não achou
+TEMPO= 0.000265
+
+$ echo 10 | mpirun -np 4 ./exercicio2
+Numero: MATRIZ A  não achou
+MATRIZ B   achou indice=669
+MATRIZ C  não achou
+MATRIZ D  não achou
+TEMPO= 0.000273
+
+$ echo 15 | mpirun -np 4 ./exercicio2
+Numero: MATRIZ A   achou indice=7
+MATRIZ B   achou indice=4
+MATRIZ C  não achou
+MATRIZ D   achou indice=3
+TEMPO= 0.000267

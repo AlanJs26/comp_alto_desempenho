@@ -1,0 +1,3 @@
+./ccpar-2022-2 $1.cpar
+gcc  -O4 -o $1 $1.c bib-pthreads.o -lpthread -lm 
+

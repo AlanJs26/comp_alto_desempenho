@@ -1,0 +1,49 @@
+#include <sys/time.h>
+#include <stdio.h>
+
+shared int A;
+shared int B;
+shared Semaph X;
+
+task spec tar1();
+task body tar1()
+{
+	int i;
+	printf("INICIA tar1\n");
+	fflush(stdout);
+        sleep(1);
+        A=1;
+    	unlock(&X);
+	printf("FIM tar1\n");
+	fflush(stdout);  
+}
+
+task spec tar2();
+task body tar2()
+{
+	int i;
+	printf("INICIA tar2\n");
+	fflush(stdout);
+	lock(&X);
+        B=A+1;
+        fflush(stdout);
+	printf("FIM conta2\n");
+	fflush(stdout);  
+}
+
+void main()
+{ 
+	int nprocessos;
+	printf("main\n");
+	fflush(stdout);
+        A=0;
+	create_sem(&X,0 ); 
+	create 1,tar1();
+	create 1,tar2();
+	wait_all();
+	rem_sem(&X);
+	printf("A=%d   B=%d\n",A,B);
+	fflush(stdout);
+	printf("FIM main\n"); 
+	fflush(stdout);
+}

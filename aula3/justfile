@@ -1,0 +1,33 @@
+CPAR := "../cpar-2023-2/ccpar-2022-2"
+LIB  := "../cpar-2023-2/bib-pthreads.o"
+GCC  := "gcc -std=gnu89 -O4 -I."
+
+all: compile-all report zip
+
+zip:
+	cd respostas && zip -r Alan.zip *
+	mv respostas/Alan.zip .
+
+report:
+	cd relatorio && typst compile relatorio.typ
+	cp relatorio/relatorio.pdf respostas/relatorio.pdf
+
+compile-ex1:
+	cd respostas && gcc -std=gnu89 -O4 -o exercicio1 exercicio1.c {{LIB}} -lpthread -lm
+
+compile-ex2:
+	cd respostas && gcc -std=gnu89 -O4 -I. -o exercicio2 exercicio2.c {{LIB}} -lpthread -lm
+
+compile-ex3:
+	cd respostas && gcc -std=gnu89 -O4 -I. -o exercicio3 exercicio3.c {{LIB}} -lpthread -lm
+
+compile-all: compile-ex1 compile-ex2 compile-ex3
+
+run-ex1:
+	./respostas/exercicio1
+
+run-ex2:
+	./respostas/exercicio2
+
+run-ex3:
+	./respostas/exercicio3 2000 100

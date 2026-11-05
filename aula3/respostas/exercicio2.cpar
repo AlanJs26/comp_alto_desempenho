@@ -1,0 +1,69 @@
+#include <stdio.h>
+#include <math.h>
+#include <stdlib.h>
+#include "mede_time.h"
+
+shared int size;
+
+shared double a[2000][2000];
+shared double b[2000][2000];
+shared double c[2000][2000];
+
+task spec init_matrix();
+task body init_matrix()
+{
+  int i, j, k;
+  forall i = 0 to (size - 1) {
+    for (j = 0; j < size; j++) {
+      a[i][j] = 0;
+      b[i][j] = 0;
+      for (k = 0; k < size; k++) {
+        a[i][j] = a[i][j] + 0.2 * i + 1.03 * j + 1.5 * k;
+        b[i][j] = b[i][j] + 0.3 * i + 0.2 * j + 1.7 * k;
+      }
+      c[i][j] = 0;
+    }
+  }
+}
+
+task spec axb();
+task body axb()
+{
+  int i, j, k;
+  forall i = 0 to (size - 1) {
+    for (k = 0; k < size; k++) {
+      for (j = 0; j < size; j++) {
+        c[i][j] = c[i][j] + a[i][k] * b[k][j];
+      }
+    }
+  }
+}
+
+main(argc, argv)
+int argc;
+char **argv;
+{
+  if (argc > 1) {
+    size = atoi(argv[1]);
+  } else {
+    size = 2000;
+  }
+  printf("Matriz %dx%d (4 processadores)\n", size, size);
+  fflush(stdout);
+
+  create 4, init_matrix();
+  wait_all();
+
+  TIMER_CLEAR;
+  TIMER_START;
+
+  create 4, axb();
+  wait_all();
+
+  TIMER_STOP;
+
+  printf("TEMPO [%d]: %12.7f s\n", size, TIMER_ELAPSED);
+  printf("c[0][0]=%f c[300][300]=%f c[1999][1999]=%f\n", c[0][0], c[300][300], c[1999][1999]);
+  fflush(stdout);
+  return 0;
+}

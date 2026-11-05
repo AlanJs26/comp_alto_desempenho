@@ -1,0 +1,63 @@
+/* teste de evento - create_ev, wait_ev, set_ev, rem_ev */ 
+#include <sys/time.h>
+#include <stdio.h>
+
+shared int A;
+shared Event ev;
+
+task spec gera();
+task body gera()
+{
+        int i;
+        printf("INICIA gera\n");	
+        fflush(stdout);
+        sleep(1);
+        A = 76;
+        printf("A gerado %d\n",A);
+        fflush(stdout);
+        set_ev(&ev);
+        printf("FIM gera\n");
+        fflush(stdout);  
+}
+
+task spec consome1();
+task body consome1()
+{       int M;
+	printf("INICIA consome1\n");
+	fflush(stdout);
+	wait_ev(&ev);
+        M=A+1;
+	printf("consome1 M %d\n",M);
+	fflush(stdout);  
+	printf("FIM consome1\n");
+	fflush(stdout);  
+}
+task spec consome2();
+task body consome2()
+{       int M;
+	printf("INICIA consome2\n");
+	fflush(stdout);
+	wait_ev(&ev);
+        M=A+3;
+	printf("consome2 M %d\n",M);
+	fflush(stdout);  
+	printf("FIM consome2\n");
+	fflush(stdout);  
+}
+
+void main ()
+{ 
+	printf("main\n");	
+	fflush(stdout);
+        A=0;
+	create_ev(&ev); 
+	printf("evento criado\n");
+	fflush(stdout);
+	create 1,gera();
+	create 1,consome1();
+	create 1,consome2();
+	wait_all();
+	rem_ev(&ev);
+	printf("FIM DO PROGRAMA\n");
+	fflush(stdout);
+}

@@ -1,0 +1,11 @@
+$ mpirun --oversubscribe -np 4 ./exercicio1 20
+Elemento buscado: 20
+Ocorrencias = 334
+
+$ mpirun --oversubscribe -np 4 ./exercicio1 120
+Elemento buscado: 120
+Ocorrencias = 1335
+
+$ mpirun --oversubscribe -np 4 ./exercicio1 250
+Elemento buscado: 250
+Ocorrencias = 0

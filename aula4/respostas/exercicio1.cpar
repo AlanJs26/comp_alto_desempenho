@@ -1,0 +1,61 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "mede_time.h"
+
+#define SIZE 2000
+
+shared int a[SIZE];
+shared int soma;
+shared int soma_parcial[100];
+
+task spec init_vetor();
+task body init_vetor()
+{
+    int i;
+    forall i = 0 to (SIZE - 1) {
+        a[i] = 1;
+    }
+}
+
+task spec soma_elementos();
+task body soma_elementos()
+{
+    int i;
+    forall i = 0 to (SIZE - 1) {
+        soma_parcial[get_mi_id()] += a[i];
+    }
+}
+
+main(argc, argv)
+int argc;
+char **argv;
+{
+    int nprocs, k;
+    nprocs = (argc > 1) ? atoi(argv[1]) : 4;
+
+    for (k = 0; k < 100; k++) {
+        soma_parcial[k] = 0;
+    }
+    soma = 0;
+
+    create nprocs, init_vetor();
+    wait_all();
+
+    TIMER_CLEAR;
+    TIMER_START;
+
+    create nprocs, soma_elementos();
+    wait_all();
+
+    for (k = 0; k < nprocs; k++) {
+        soma += soma_parcial[k];
+    }
+
+    TIMER_STOP;
+
+    printf("Processadores: %d\n", nprocs);
+    printf("Soma = %d (Esperado: %d)\n", soma, SIZE);
+    printf("Tempo: %12.7f s\n", TIMER_ELAPSED);
+    fflush(stdout);
+    return 0;
+}

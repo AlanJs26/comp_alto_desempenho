@@ -1,0 +1,7 @@
+$ mpirun -np 4 ./exercicio1
+tarefa2 FIM
+tarefa3 FIM
+tarefa1 FIM
+tarefa4 W[0][0]=0 W[300][400]=-664486328  W[999][999]=1060209405
+tarefa4 FIM
+TEMPO=1.150183

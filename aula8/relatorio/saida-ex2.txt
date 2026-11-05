@@ -1,0 +1,3 @@
+$ mpirun --oversubscribe -np 5 ./exercicio2
+TEMPO :    0.8660250
+MAXIMO FINAL=1129
