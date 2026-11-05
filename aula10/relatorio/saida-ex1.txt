@@ -1,0 +1,6 @@
+$ mpirun --oversubscribe -np 3 ./exercicio1
+tarefa2 FIM
+tarefa1 FIM
+tarefa 3 W[0][0]=33675 W[300][400]=-352810  W[999][999]=355671
+tarefa3 FIM
+TEMPO=1.995817

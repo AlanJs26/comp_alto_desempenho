@@ -23,15 +23,9 @@ report:
 ## Tasks que dependem da aula
 
 compile-ex1:
-	cd respostas && {{GCC}} -o exercicio1 exercicio1.c -lpthread -lm
+	cd respostas && {{MPICC}} -o exercicio1 exercicio1.c -lm
 
-compile-ex2:
-	cd respostas && {{GCC}} -o exercicio2 exercicio2.c -lpthread -lm
-
-compile-all: compile-ex1 compile-ex2
+compile-all: compile-ex1
 
 run-ex1:
-	./respostas/exercicio1
-
-run-ex2:
-	./respostas/exercicio2
+	cd respostas && {{MPIRUN}} -np 3 ./exercicio1
