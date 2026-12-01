@@ -1,0 +1,33 @@
+GCC  := "gcc -O3 -fopenmp -I."
+
+all: compile-all report zip
+
+## Tasks fixos
+
+upload:
+  #!/usr/bin/bash
+  folder_name="$(pwd|xargs basename)"
+  rclone mkdir "drive-usp:Comp Alto Desempenho/${folder_name}" -P
+  rclone copy relatorio "drive-usp:Comp Alto Desempenho/${folder_name}/relatorio" -P
+  rclone copy Alan.zip "drive-usp:Comp Alto Desempenho/${folder_name}" -P
+
+zip:
+  cd respostas && zip -r Alan.zip *
+  mv respostas/Alan.zip .
+
+report:
+	cd relatorio && typstyle -i relatorio.typ && typst compile relatorio.typ
+	cp relatorio/relatorio.pdf respostas/relatorio.pdf
+
+## Tasks do Projeto
+
+compile-v1:
+	cd respostas && {{GCC}} -o busca-cadeia-omp busca-cadeia-omp.c
+
+compile-v2:
+	cd respostas && gcc -O3 -I. -o busca-cadeia-novo busca-cadeia-novo.c
+
+compile-v3:
+	cd respostas && {{GCC}} -o busca-cadeia-novo-omp busca-cadeia-novo-omp.c
+
+compile-all: compile-v1 compile-v2 compile-v3

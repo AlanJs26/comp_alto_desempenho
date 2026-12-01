@@ -1,0 +1,31 @@
+MPICC  := "mpicc -O4 -fopenmp -I."
+MPIRUN := "mpirun --oversubscribe"
+
+all: compile-all report zip
+
+## Tasks fixos
+
+upload:
+  #!/usr/bin/bash
+  folder_name="$(pwd|xargs basename)"
+  rclone mkdir "drive-usp:Comp Alto Desempenho/${folder_name}" -P
+  rclone copy relatorio "drive-usp:Comp Alto Desempenho/${folder_name}/relatorio" -P
+  rclone copy Alan.zip "drive-usp:Comp Alto Desempenho/${folder_name}" -P
+
+zip:
+  cd respostas && zip -r Alan.zip *
+  mv respostas/Alan.zip .
+
+report:
+	cd relatorio && typst compile relatorio.typ
+	cp relatorio/relatorio.pdf respostas/relatorio.pdf
+
+## Tasks que dependem da aula
+
+compile-ex1:
+	cd respostas && {{MPICC}} -o exercicio1 exercicio1.c -lm
+
+compile-all: compile-ex1
+
+run-ex1:
+	cd respostas && {{MPIRUN}} -np 3 ./exercicio1

@@ -1,0 +1,29 @@
+=== TESTE ADICIONAL 1 (arquivo1-t1 / arquivo2-t1 - 4 threads) ===
+[Versão 1 - Base OMP]:
+INICIO (OpenMP com 4 threads)
+Tempo: 0.000169 
+=======================================
+Total de ocorrencias = 15
+=======================================
+
+[Versão 3 - Novo OMP]:
+INICIO (Nova Versao Paralela - mmap + SIMD + OpenMP com 4 threads)
+Tempo: 0.000100 
+=======================================
+Total de ocorrencias = 15
+=======================================
+
+=== TESTE ADICIONAL 2 (arquivo1-t2 / arquivo2-t2 - 4 threads) ===
+[Versão 1 - Base OMP]:
+INICIO (OpenMP com 4 threads)
+Tempo: 0.000165 
+=======================================
+Total de ocorrencias = 23
+=======================================
+
+[Versão 3 - Novo OMP]:
+INICIO (Nova Versao Paralela - mmap + SIMD + OpenMP com 4 threads)
+Tempo: 0.000095 
+=======================================
+Total de ocorrencias = 23
+=======================================

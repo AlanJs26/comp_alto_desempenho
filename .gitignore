@@ -1,2 +1,6 @@
 *.pdf
 !relatorio.pdf
+arquivo*
+busca-cadeia*
+!busca-cadeia*.c
+*.zip

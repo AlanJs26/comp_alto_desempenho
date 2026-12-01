@@ -1,0 +1,5 @@
+INICIO (Nova Versao Paralela - mmap + SIMD + OpenMP com 4 threads)
+Tempo: 0.068639 
+=======================================
+Total de ocorrencias = 1400000
+=======================================

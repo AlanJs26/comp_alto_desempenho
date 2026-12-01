@@ -1,0 +1,5 @@
+INICIO (Sequencial Otimizado - mmap + SIMD)
+Tempo: 0.149644 
+=======================================
+Total de ocorrencias = 1400000
+=======================================
